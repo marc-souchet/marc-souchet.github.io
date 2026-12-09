@@ -1,0 +1,15 @@
+SetEnv PHP_VER 8.3
+RewriteEngine on
+
+# redirect to https
+RewriteCond %{SERVER_PORT} 80
+RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [R=301]
+
+# Redirect non-www to www
+RewriteCond %{HTTP_HOST} ^www.*$ [NC]
+RewriteRule .*//www\.(^/).* https://$1%{REQUEST_URI} [R=301]
+
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule www/(.*) index.php?post/$1 [QSA,L]
